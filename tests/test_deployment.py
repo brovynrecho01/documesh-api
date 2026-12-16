@@ -101,12 +101,12 @@ def test_vercel_entrypoint_exports_app_with_all_v1_routes() -> None:
     assert expected_paths.issubset(openapi_paths)
 
 
-def test_vercel_json_uses_modern_rewrites_and_60s_max_duration() -> None:
-    """vercel.json must configure modern rewrites + 60s maxDuration without legacy builds."""
+def test_vercel_json_uses_modern_fastapi_config_and_60s_max_duration() -> None:
+    """vercel.json must configure native FastAPI app/main.py with 60s maxDuration."""
     config = json.loads((PROJECT_ROOT / "vercel.json").read_text(encoding="utf-8"))
     assert "builds" not in config
-    assert config["functions"]["api/index.py"]["maxDuration"] == 60
-    assert config["rewrites"] == [{"source": "/(.*)", "destination": "/api/index"}]
+    assert "rewrites" not in config
+    assert config["functions"]["app/main.py"]["maxDuration"] == 60
 
 
 def test_migrate_helper_masks_database_credentials() -> None:
