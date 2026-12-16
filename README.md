@@ -12,14 +12,14 @@
 
 ## 🚀 Live Deployment
 
+> **Status:** Live & Verified in Production (`APP_ENV=production`, `LLM_PROVIDER=gemini`, Neon PostgreSQL `pgvector` 768-dim)
+
 | Resource | Live URL | Purpose |
 | :--- | :--- | :--- |
-| **Root Landing** | `https://documesh-api.vercel.app` | Service metadata & quick demo links |
-| **Interactive Swagger UI** | `https://documesh-api.vercel.app/docs` | Live OpenAPI playground (enabled in production) |
-| **ReDoc Documentation** | `https://documesh-api.vercel.app/redoc` | Clean API reference view |
-| **Health Check** | `https://documesh-api.vercel.app/health` | Runtime environment & active LLM provider status |
-
-> **Note:** Replace `https://documesh-api.vercel.app` with your own Vercel deployment domain after deploying.
+| **Root Landing** | [https://documesh-api.vercel.app](https://documesh-api.vercel.app) | Service metadata & quick demo links |
+| **Interactive Swagger UI** | [https://documesh-api.vercel.app/docs](https://documesh-api.vercel.app/docs) | Live OpenAPI playground (enabled in production) |
+| **ReDoc Documentation** | [https://documesh-api.vercel.app/redoc](https://documesh-api.vercel.app/redoc) | Clean API reference view |
+| **Health Check** | [https://documesh-api.vercel.app/health](https://documesh-api.vercel.app/health) | Runtime environment & active LLM provider status |
 
 ---
 
@@ -235,7 +235,7 @@ uvicorn app.main:app --reload --port 8000
    ```
    *(The initial Alembic migration automatically runs `CREATE EXTENSION IF NOT EXISTS vector;` and creates the `VECTOR(768)` HNSW index.)*
 2. **Create a Gemini API Key** at [aistudio.google.com](https://aistudio.google.com/apikey).
-3. **Push to GitHub & Import into Vercel** — Vercel automatically detects `vercel.json`, `api/index.py`, and `requirements.txt` on Python Fluid Compute with `maxDuration: 60s`.
+3. **Push to GitHub & Import into Vercel** — Vercel automatically detects FastAPI (`app/main.py`), `vercel.json`, and `pyproject.toml` on Python Fluid Compute with `maxDuration: 60s`.
 4. **Set Environment Variables** in Vercel Project Settings:
 
 | Variable | Recommended Production Value | Description |
